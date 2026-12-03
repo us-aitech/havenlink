@@ -128,9 +128,9 @@ export const ONT_STATUS_TONE: Record<OntStatus, Tone> = {
 
 export const ONT_STATUS_LABEL: Record<OntStatus, string> = {
   online: 'Online',
-  degraded: 'Low light',
-  los: 'LOS',
-  offline: 'Offline',
+  degraded: 'Weak light',
+  los: 'No light',
+  offline: 'Not responding',
 }
 
 export const TECH_STATUS_TONE: Record<TechnicianStatus, Tone> = {

@@ -100,7 +100,7 @@ function PropDrawerBody({ property }: { property: Property }) {
         </div>
       </section>
 
-      <Section title="GPON network" meta={`${onts.length} ONTs`}>
+      <Section title="Fiber & ONTs" meta={`${onts.length} ONTs`}>
         <div className="divide-y divide-border border-y border-border">
           <KeyValue
             label="OLT"

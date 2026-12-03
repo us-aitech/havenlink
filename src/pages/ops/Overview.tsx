@@ -225,7 +225,7 @@ export default function OpsOverview() {
           <CardHeader
             title="Network health by property"
             subtitle={`${num(totalOnts)} ONTs across ${properties.length} properties · ${pct(onlineShare, 1)} online`}
-            action={<ViewAll to="/ops/network">Topology</ViewAll>}
+            action={<ViewAll to="/ops/network">Fiber & ONTs</ViewAll>}
           />
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-fg-3">
             {ONT_STATUSES.map((s) => (

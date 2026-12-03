@@ -5,8 +5,10 @@ import { Badge, Button, Drawer, EmptyState, KeyValue, SectionTitle, StatusDot } 
 import { cn } from '@/lib/cn'
 import { dbm, formatDateTime, timeAgo } from '@/lib/format'
 import { useNow } from '@/lib/hooks'
+import { locateFiberFaults } from '@/lib/fiber'
 import { isOpen } from '@/lib/workflows'
 import { useStore } from '@/store/useStore'
+import { OntPath } from './FiberPath'
 import { OntStatusBadge, RxGauge } from './NetParts'
 import { ONT_ISSUE } from './NetUtils'
 import { PriorityBadge, SlaBadge } from './WoParts'
@@ -20,6 +22,7 @@ export function NetOntDrawer({ ontId, onClose }: { ontId: string | null; onClose
   const lightLevels = useStore((s) => s.ops.lightLevels)
   const workOrders = useStore((s) => s.ops.workOrders)
   const homeNetwork = useStore((s) => s.home.network)
+  const onts = useStore((s) => s.ops.onts)
   const runLightLevelTest = useStore((s) => s.runLightLevelTest)
   const createWorkOrder = useStore((s) => s.createWorkOrder)
   const [testing, setTesting] = useState(false)
@@ -30,6 +33,8 @@ export function NetOntDrawer({ ontId, onClose }: { ontId: string | null; onClose
     () => (ont ? workOrders.filter((w) => isOpen(w) && (w.ontId === ont.id || (w.splitterId !== undefined && w.splitterId === ont.splitterId))) : []),
     [workOrders, ont],
   )
+
+  const faultLevel = useMemo(() => (ontId ? locateFiberFaults(splitters, onts).find((f) => f.onts.some((o) => o.id === ontId))?.level : undefined), [splitters, onts, ontId])
 
   if (!ont) return null
 
@@ -108,6 +113,13 @@ export function NetOntDrawer({ ontId, onClose }: { ontId: string | null; onClose
             </Badge>
           )}
         </div>
+
+        <section>
+          <SectionTitle action={<span className="text-xs text-fg-3">Central office → this home</span>}>Connection path</SectionTitle>
+          <div className="rounded-lg border border-border p-4">
+            <OntPath ont={ont} status={status} rx={rx} olt={olt} feeder={feeder} splitter={splitter} faultLevel={faultLevel} />
+          </div>
+        </section>
 
         <section>
           <SectionTitle
